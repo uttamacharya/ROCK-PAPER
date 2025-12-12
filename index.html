@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors - All Modes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Rock Paper Scissors</h1>
+        <p class="subtitle">Choose your game mode and start playing!</p>
+        
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="computer">Play vs Computer</button>
+            <button class="mode-btn" data-mode="two-player-same">Two Players (Same Device)</button>
+            <button class="mode-btn" data-mode="two-player-different">Two Players (Different Devices)</button>
+        </div>
+        
+        <!-- Computer Mode -->
+        <div class="game-area active" id="computer-mode">
+            <div class="score-board">
+                <div class="score">
+                    Player
+                    <span id="player-score">0</span>
+                </div>
+                <div class="score">
+                    Computer
+                    <span id="computer-score">0</span>
+                </div>
+            </div>
+            
+            <div class="player-turn">Your Turn</div>
+            
+            <div class="choices">
+                <div class="choice rock" data-choice="rock">✊</div>
+                <div class="choice paper" data-choice="paper">✋</div>
+                <div class="choice scissors" data-choice="scissors">✌️</div>
+            </div>
+            
+            <div class="vs">
+                <div class="player-choice player1-choice" id="player-choice">?</div>
+                <div class="vs-text">VS</div>
+                <div class="player-choice player2-choice" id="computer-choice">?</div>
+            </div>
+            
+            <div class="result" id="result">Make your move!</div>
+            
+            <div class="controls">
+                <button class="btn reset-btn" id="reset">Reset Game</button>
+                <button class="btn back-btn" id="back-to-mode">Change Mode</button>
+            </div>
+        </div>
+        
+        <!-- Two Player Same Device Mode -->
+        <div class="game-area" id="two-player-same-mode">
+            <div class="score-board">
+                <div class="score">
+                    Player 1
+                    <span id="player1-score">0</span>
+                </div>
+                <div class="score">
+                    Player 2
+                    <span id="player2-score">0</span>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <p>Pass the device to each player when it's their turn. Choices are hidden until both players have selected.</p>
+            </div>
+            
+            <div class="player-turn player1" id="player-turn-same">Player 1's Turn - Choose your move!</div>
+            
+            <div class="choices">
+                <div class="choice rock" data-choice="rock">✊</div>
+                <div class="choice paper" data-choice="paper">✋</div>
+                <div class="choice scissors" data-choice="scissors">✌️</div>
+            </div>
+            
+            <div class="hidden" id="reveal-section">
+                <button class="btn reveal-btn" id="reveal-btn">Reveal Choices</button>
+                
+                <div class="vs">
+                    <div class="player-choice player1-choice" id="player1-choice-same">?</div>
+                    <div class="vs-text">VS</div>
+                    <div class="player-choice player2-choice" id="player2-choice-same">?</div>
+                </div>
+            </div>
+            
+            <div class="result" id="two-player-same-result">Player 1, make your move!</div>
+            
+            <div class="controls">
+                <button class="btn reset-btn" id="reset-same">Reset Game</button>
+                <button class="btn back-btn" id="back-to-mode-same">Change Mode</button>
+            </div>
+        </div>
+        
+        <!-- Two Player Different Devices Mode -->
+        <div class="game-area" id="two-player-different-mode">
+            <div class="room-setup">
+                <div id="create-room-section">
+                    <h3>Create a Game Room</h3>
+                    <button class="btn" id="create-room-btn" style="background: linear-gradient(to right, #4a00e0, #8e2de2); color: white; margin: 15px 0;">
+                        Create New Room
+                    </button>
+                </div>
+                
+                <div id="join-room-section">
+                    <h3>Join a Game Room</h3>
+                    <input type="text" class="room-input" id="room-code-input" placeholder="Enter Room Code">
+                    <button class="btn" id="join-room-btn" style="background: linear-gradient(to right, #00b09b, #96c93d); color: white;">
+                        Join Room
+                    </button>
+                </div>
+                
+                <div id="room-info" class="hidden">
+                    <h3>Room Code:</h3>
+                    <div class="room-code" id="room-code-display">ABCD</div>
+                    <p class="waiting" id="waiting-message">Waiting for another player to join...</p>
+                </div>
+            </div>
+            
+            <div class="score-board hidden" id="game-score-board">
+                <div class="score">
+                    Player 1
+                    <span id="player1-score-diff">0</span>
+                </div>
+                <div class="score">
+                    Player 2
+                    <span id="player2-score-diff">0</span>
+                </div>
+            </div>
+            
+            <div class="player-turn hidden" id="player-turn-diff">Your Turn</div>
+            
+            <div class="choices hidden" id="game-choices">
+                <div class="choice rock" data-choice="rock">✊</div>
+                <div class="choice paper" data-choice="paper">✋</div>
+                <div class="choice scissors" data-choice="scissors">✌️</div>
+            </div>
+            
+            <div class="vs hidden" id="game-vs">
+                <div class="player-choice player1-choice" id="player1-choice-diff">?</div>
+                <div class="vs-text">VS</div>
+                <div class="player-choice player2-choice" id="player2-choice-diff">?</div>
+            </div>
+            
+            <div class="result hidden" id="two-player-diff-result">Make your move!</div>
+            
+            <div class="controls hidden" id="game-controls">
+                <button class="btn reset-btn" id="reset-diff">New Game</button>
+                <button class="btn back-btn" id="back-to-mode-diff">Leave Room</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
